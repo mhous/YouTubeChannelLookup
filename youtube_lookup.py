@@ -96,7 +96,15 @@ class YouTubeLookup:
             
         html = response.text
         
-        # Look for channel ID in various patterns
+        # First try to extract channel ID from og:url meta tag
+        og_url_pattern = r'<meta[^>]+property=["\']og:url["\'][^>]+content=["\']https://www\.youtube\.com/channel/([a-zA-Z0-9_-]{24})["\'][^>]*>'
+        og_url_match = re.search(og_url_pattern, html)
+        if og_url_match:
+            channel_id = og_url_match.group(1)
+            if self._is_valid_channel_id(channel_id):
+                return channel_id
+        
+        # Fallback: Look for channel ID in other patterns
         patterns = [
             r'"channelId":"([^"]+)"',
             r'"externalId":"([^"]+)"',
