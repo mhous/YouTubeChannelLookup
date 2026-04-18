@@ -10,8 +10,8 @@ Supports bidirectional lookups:
 - Channel ID -> Username
 
 Usage:
-    python youtube_lookup.py --username <username> [--retry <count>] [--delay <seconds>]
-    python youtube_lookup.py --channel-id <channel_id> [--retry <count>] [--delay <seconds>]
+    youtube-lookup --username <username> [--retry <count>] [--delay <seconds>]
+    youtube-lookup --channel-id <channel_id> [--retry <count>] [--delay <seconds>]
 """
 
 import argparse
@@ -182,29 +182,23 @@ class YouTubeLookup:
 
 def main():
     parser = argparse.ArgumentParser(
+        prog='youtube-lookup',
         description='YouTube Channel Lookup Tool — bidirectional lookup between YouTube usernames and channel IDs.',
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
   # Look up a channel ID from a username (bare output)
   youtube-lookup --username "MicrosoftCloud"
-  youtube-lookup -u "@MicrosoftCloud"
 
   # Look up a username from a channel ID (bare output)
-  youtube-lookup --channel-id "UC0m-80FnNY2Qb7obvTL_2fA"
-  youtube-lookup -c "UC0m-80FnNY2Qb7obvTL_2fA"
+  youtube-lookup --channel-id "UCSgzRJMqIiCNtoM6Q7Q9Lqw"
 
   # Output the channel URL
   youtube-lookup --username "MicrosoftCloud" --url
-  youtube-lookup --channel-id "UC0m-80FnNY2Qb7obvTL_2fA" --url
-
-  # Output the RSS feed URL
-  youtube-lookup --username "MicrosoftCloud" --feed
-  youtube-lookup --channel-id "UC0m-80FnNY2Qb7obvTL_2fA" --feed
+  youtube-lookup --channel-id "UCSgzRJMqIiCNtoM6Q7Q9Lqw" --url
 
   # Full verbose output (labels, channel URL, and feed URL)
   youtube-lookup --username "MicrosoftCloud" --verbose
-  youtube-lookup -c "UC0m-80FnNY2Qb7obvTL_2fA" -v
 
   # Retry up to 5 times with a 2 second delay between attempts
   youtube-lookup --username "MicrosoftCloud" --retry 5 --delay 2.0

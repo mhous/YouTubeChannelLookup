@@ -2,6 +2,9 @@
 
 A cross-platform command-line tool for bidirectional lookups between YouTube usernames (handles) and channel IDs using web scraping.
 
+![YouTube Channel Lookup Tool Screenshot](resources/images/screenshot.png)
+
+
 ## Features
 
 - ✅ **Username to Channel ID**: Convert @username to channel ID
@@ -46,28 +49,28 @@ The tool supports four output modes. Only one can be active at a time:
 **Username → Channel ID (default):**
 ```bash
 youtube-lookup --username "MicrosoftCloud"
-# UC0m-80FnNY2Qb7obvTL_2fA
+# UCSgzRJMqIiCNtoM6Q7Q9Lqw
 ```
 
 **Channel ID → Username (default):**
 ```bash
-youtube-lookup --channel-id "UC0m-80FnNY2Qb7obvTL_2fA"
+youtube-lookup --channel-id "UCSgzRJMqIiCNtoM6Q7Q9Lqw"
 # @MicrosoftCloud
 ```
 
 **Output just the channel URL:**
 ```bash
 youtube-lookup --username "MicrosoftCloud" --url
-# https://www.youtube.com/channel/UC0m-80FnNY2Qb7obvTL_2fA
+# https://www.youtube.com/channel/UCSgzRJMqIiCNtoM6Q7Q9Lqw
 
-youtube-lookup --channel-id "UC0m-80FnNY2Qb7obvTL_2fA" --url
+youtube-lookup --channel-id "UCSgzRJMqIiCNtoM6Q7Q9Lqw" --url
 # https://www.youtube.com/@MicrosoftCloud
 ```
 
 **Output just the RSS feed URL:**
 ```bash
 youtube-lookup --username "MicrosoftCloud" --feed
-# https://www.youtube.com/feeds/videos.xml?channel_id=UC0m-80FnNY2Qb7obvTL_2fA
+# https://www.youtube.com/feeds/videos.xml?channel_id=UCSgzRJMqIiCNtoM6Q7Q9Lqw
 ```
 
 **Verbose output:**
@@ -76,9 +79,9 @@ youtube-lookup --username "MicrosoftCloud" --verbose
 ```
 ```
 Looking up channel ID for username: @MicrosoftCloud
-Channel ID:  UC0m-80FnNY2Qb7obvTL_2fA
-Channel URL: https://www.youtube.com/channel/UC0m-80FnNY2Qb7obvTL_2fA
-Feed URL:    https://www.youtube.com/feeds/videos.xml?channel_id=UC0m-80FnNY2Qb7obvTL_2fA
+Channel ID:  UCSgzRJMqIiCNtoM6Q7Q9Lqw
+Channel URL: https://www.youtube.com/channel/UCSgzRJMqIiCNtoM6Q7Q9Lqw
+Feed URL:    https://www.youtube.com/feeds/videos.xml?channel_id=UCSgzRJMqIiCNtoM6Q7Q9Lqw
 ```
 
 **With retries and delay:**
