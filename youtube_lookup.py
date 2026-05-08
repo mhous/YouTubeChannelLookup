@@ -166,6 +166,22 @@ class YouTubeLookup:
                     
         return None
 
+    def channel_id_to_videos_feed_url(self, channel_id: str) -> Optional[str]:
+        """
+        Return the RSS feed URL for videos-only (excludes Shorts) for a channel.
+        The playlist ID is derived by replacing the 'UC' prefix with 'UULF'.
+
+        Args:
+            channel_id: YouTube channel ID (must start with 'UC')
+
+        Returns:
+            Feed URL string or None if the channel ID is invalid
+        """
+        if not self._is_valid_channel_id(channel_id):
+            return None
+        playlist_id = 'UULF' + channel_id[2:]
+        return f"https://www.youtube.com/feeds/videos.xml?playlist_id={playlist_id}"
+
     def _is_valid_channel_id(self, channel_id: str) -> bool:
         """
         Validate YouTube channel ID format.
@@ -248,6 +264,11 @@ Examples:
         help='Output just the RSS feed URL'
     )
     parser.add_argument(
+        '--videos-feed',
+        action='store_true',
+        help='Output just the videos-only RSS feed URL (excludes Shorts)'
+    )
+    parser.add_argument(
         '--user-agent', '-A',
         default=DEFAULT_USER_AGENT,
         help='User-Agent string to use for requests (default: Chrome browser)'
@@ -266,13 +287,17 @@ Examples:
         channel_id = lookup.username_to_channel_id(args.username)
         if channel_id:
             if args.verbose:
-                print(f"Channel ID:  {channel_id}")
-                print(f"Channel URL: https://www.youtube.com/channel/{channel_id}")
-                print(f"Feed URL:    https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}")
+                print(f"Channel ID:       {channel_id}")
+                print(f"Channel URL:      https://www.youtube.com/channel/{channel_id}")
+                print(f"Feed URL:         https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}")
+                videos_feed_url = lookup.channel_id_to_videos_feed_url(channel_id)
+                print(f"Videos Feed URL:  {videos_feed_url}")
             elif args.url:
                 print(f"https://www.youtube.com/channel/{channel_id}")
             elif args.feed:
                 print(f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}")
+            elif args.videos_feed:
+                print(lookup.channel_id_to_videos_feed_url(channel_id))
             else:
                 print(channel_id)
         else:
@@ -285,13 +310,17 @@ Examples:
         username = lookup.channel_id_to_username(args.channel_id)
         if username:
             if args.verbose:
-                print(f"Username:    {username}")
-                print(f"Channel URL: https://www.youtube.com/{username}")
-                print(f"Feed URL:    https://www.youtube.com/feeds/videos.xml?channel_id={args.channel_id}")
+                print(f"Username:         {username}")
+                print(f"Channel URL:      https://www.youtube.com/{username}")
+                print(f"Feed URL:         https://www.youtube.com/feeds/videos.xml?channel_id={args.channel_id}")
+                videos_feed_url = lookup.channel_id_to_videos_feed_url(args.channel_id)
+                print(f"Videos Feed URL:  {videos_feed_url}")
             elif args.url:
                 print(f"https://www.youtube.com/{username}")
             elif args.feed:
                 print(f"https://www.youtube.com/feeds/videos.xml?channel_id={args.channel_id}")
+            elif args.videos_feed:
+                print(lookup.channel_id_to_videos_feed_url(args.channel_id))
             else:
                 print(username)
         else:
